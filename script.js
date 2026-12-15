@@ -146,6 +146,31 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Collapsible feature lists — long package/service lists (some run to  */
+  /* 20 lines) show only the first few by default with a "Show all"      */
+  /* toggle, so a card doesn't take up the whole screen before a         */
+  /* customer even reaches the price and the Book button.                */
+  /* ------------------------------------------------------------------ */
+  var FEATURES_VISIBLE_COUNT = 4;
+  document.querySelectorAll('.package-features, .service-list').forEach(function (list) {
+    var items = list.querySelectorAll('li');
+    if (items.length <= FEATURES_VISIBLE_COUNT + 1) { return; } // already short — leave it alone
+
+    list.classList.add('is-collapsed');
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'features-toggle';
+    toggle.textContent = 'Show all ' + items.length + ' details';
+    list.insertAdjacentElement('afterend', toggle);
+
+    toggle.addEventListener('click', function () {
+      var isCollapsed = list.classList.toggle('is-collapsed');
+      toggle.classList.toggle('is-expanded', !isCollapsed);
+      toggle.textContent = isCollapsed ? ('Show all ' + items.length + ' details') : 'Show less';
+    });
+  });
+
+  /* ------------------------------------------------------------------ */
   /* FAQ accordion                                                      */
   /* ------------------------------------------------------------------ */
   var accordionTriggers = document.querySelectorAll('.accordion-trigger');

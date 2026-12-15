@@ -40,6 +40,19 @@
 }
 
 .admin-body { background: var(--a-bg); color: var(--a-text); min-height: 100vh; }
+/* Real customer names get rendered into these headings dynamically — keep
+   them in normal sentence case and the body face rather than the site's
+   uppercase display heading treatment, which turns names like "Maria Diaz"
+   into hard-to-scan "MARIA DIAZ" and can look broken on accented/longer names. */
+.admin-card-top h3,
+.admin-customer-card h3,
+.admin-detail-header h3,
+.receipt-head h2,
+.receipt-title-row .receipt-title {
+  font-family: var(--font-base);
+  text-transform: none;
+  letter-spacing: normal;
+}
 .admin-body input, .admin-body select, .admin-body textarea {
   background: var(--a-surface-2); color: var(--a-text); border: 1.5px solid var(--a-border);
   border-radius: var(--radius-sm); padding: 0.7em 0.9em; width: 100%;

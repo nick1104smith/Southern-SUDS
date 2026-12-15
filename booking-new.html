@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="booking-v2.css">
 </head>
@@ -53,12 +53,13 @@
 
             <div class="form-group form-group-full">
               <label for="bkv2-service">Service <span class="req">*</span></label>
+              <p class="field-hint">Not sure where to start? <strong>Full Southern Detail</strong> is our most popular choice.</p>
               <select id="bkv2-service" required>
                 <option value="">Select a service</option>
                 <optgroup label="Detailing Packages">
                   <option value="southern-wash">Southern Wash — Starting at $99</option>
                   <option value="standard-refresh">Southern Standard Refresh</option>
-                  <option value="full-detail">Full Southern Detail</option>
+                  <option value="full-detail" data-badge="Most Popular">Full Southern Detail</option>
                   <option value="full-restoration">Full Restoration Detail</option>
                 </optgroup>
                 <optgroup label="Interior Detailing">
@@ -228,6 +229,7 @@
       </form>
 
       <div class="form-confirmation" id="bkv2-confirmation" role="status" aria-live="polite" hidden>
+        <div class="confirm-check" aria-hidden="true">✓</div>
         <img src="images/logo.png" alt="Southern Suds Mobile Detailing logo" class="brand-logo brand-logo--confirm" width="640" height="640" loading="lazy">
         <h3>Your appointment request has been received.</h3>
         <p>Southern Suds Mobile Detailing will review your requested date and time and contact you with confirmation. Need to reach us sooner? Call or text <a href="tel:+17132691708">(713) 269-1708</a>.</p>
@@ -253,5 +255,6 @@
 <script src="meta-pixel.js"></script>
 <script src="booking-shared.js"></script>
 <script src="booking-new.js"></script>
+<script src="booking-enhance.js"></script>
 </body>
 </html>

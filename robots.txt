@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /respond.html
+Disallow: /booking-new.html
+
+Sitemap: https://southernsudsmobiledetailing.com/sitemap.xml
